@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search & Sort Visualizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <h1>Search &amp; sort visualizer</h1>
+    <span id="statusPill" class="status-pill idle">idle</span>
+  </header>
+
+  <main class="layout">
+
+    <aside class="panel-left">
+
+      <div class="field-group">
+        <label for="algoSelect">Algorithm</label>
+        <select id="algoSelect"></select>
+      </div>
+
+      <div class="field-group">
+        <label for="code">Code <span class="hint">(edit freely — auto-detects the function)</span></label>
+        <textarea id="code" spellcheck="false" rows="14"></textarea>
+      </div>
+
+      <div class="field-group" id="fnPickerGroup" style="display:none;">
+        <label for="fnSelect">Function to run</label>
+        <select id="fnSelect"></select>
+      </div>
+
+      <div class="field-group">
+        <label for="arrayInput">Array <span class="hint">(comma separated, e.g. 5, 3, 8, 1, 9)</span></label>
+        <input type="text" id="arrayInput" placeholder="5, 3, 8, 1, 9, 2">
+      </div>
+
+      <div class="field-group" id="targetGroup">
+        <label for="targetInput">Target <span class="hint">(value to search for)</span></label>
+        <input type="text" id="targetInput" placeholder="8">
+      </div>
+
+      <button id="runBtn" class="primary full-width">Run visualization</button>
+      <div class="err-box" id="errBox"></div>
+
+      <div class="cx-strip">
+        <div class="cx-card"><div class="k">Time (ops)</div><div class="v" id="cxTime">–</div></div>
+        <div class="cx-card"><div class="k">Space (cells)</div><div class="v" id="cxSpace">–</div></div>
+        <div class="cx-card"><div class="k">Comparisons</div><div class="v" id="cxCompares">–</div></div>
+        <div class="cx-card"><div class="k">Total steps</div><div class="v" id="cxSteps">–</div></div>
+      </div>
+      <p class="cx-note">Counts are measured from this run, not a symbolic proof. Try a bigger array to see how ops scale, then compare against n, n log n, or n² growth.</p>
+
+    </aside>
+
+    <section class="panel-right">
+
+      <div class="controls-bar">
+        <div class="transport">
+          <button class="icon" id="btnReset" title="Reset to start">⏮</button>
+          <button class="icon" id="btnStepBack" title="Step back">◀</button>
+          <button class="icon primary" id="btnPlay" title="Play / pause">▶</button>
+          <button class="icon" id="btnStepFwd" title="Step forward">▶|</button>
+          <button class="icon" id="btnEnd" title="Jump to end">⏭</button>
+        </div>
+        <div class="step-counter" id="stepCounter">step 0 / 0</div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="speed-wrap">
+          <span>speed</span>
+          <input type="range" id="speedSlider" min="1" max="10" value="5">
+          <span id="speedLabel">1.0×</span>
+        </div>
+      </div>
+
+      <div class="viz-head">
+        <h3>Array — values &amp; pointers</h3>
+        <span class="tag" id="arrTag">–</span>
+      </div>
+      <div class="array-view" id="arrayView">
+        <div class="empty-hint">Pick an algorithm and press run.</div>
+      </div>
+
+      <div class="viz-head">
+        <h3>Call stack — current step</h3>
+        <span class="tag" id="stackTag">depth 0</span>
+      </div>
+      <div class="stack-view" id="stackView">
+        <div class="empty-hint">Function calls and their local variables appear here.</div>
+      </div>
+
+      <div class="metrics-row">
+        <span>current step: <b id="curOp">–</b></span>
+        <span>line: <b id="curLine">–</b></span>
+        <span>ops so far: <b id="mOps">0</b></span>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
